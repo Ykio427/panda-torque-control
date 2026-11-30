@@ -72,3 +72,15 @@ python run_retiming.py --model model/scene.xml --reference references/curobo_rep
 ```
 
 逐项结果和最优候选保存在 `results_retiming/`。
+
+### 冻结参数复测
+
+冻结整体倍率 2.25× 和局部增益 2，并复用 0.75 kg 工况编出的局部降速曲线。另用 0.15、0.40、0.65、1.00 kg 四档负载复测，轨迹分别采用原 cuRobo 路径和五次多项式路径。局部曲线按路径相位迁移，两种方案均不重新调参。16 次运行全部满足 1% 运动周期饱和率门槛。局部方案在八个配对工况均缩短约 9.2% 的参考时长，运动段 RMSE 均略高（增加约 0.018–1.20 mrad）。这是两条路径上固定调度的实测，参考时长由冻结的时间安排决定。
+
+```bash
+python run_retiming_holdout.py --model model/scene.xml --reference references/curobo_replanned.csv
+```
+
+复测结果保存在 `results_retiming_holdout/`。
+
+[中文项目导读与前置知识](PROJECT_GUIDE_ZH.md)

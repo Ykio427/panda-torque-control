@@ -1,0 +1,23 @@
+{
+  "uniform_speed": 2.25,
+  "local_gain": 2,
+  "calibration_payload_kg": 0.75,
+  "holdout_payloads_kg": [
+    0.15,
+    0.4,
+    0.65,
+    1.0
+  ],
+  "saturation_target_percent": 1.0,
+  "runs": 16,
+  "uniform": {
+    "passed": 8,
+    "total": 8,
+    "failed": []
+  },
+  "local": {
+    "passed": 8,
+    "total": 8,
+    "failed": []
+  }
+}
