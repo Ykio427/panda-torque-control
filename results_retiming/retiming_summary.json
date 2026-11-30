@@ -1,0 +1,32 @@
+{
+  "payload_kg": 0.75,
+  "saturation_target_percent": 1.0,
+  "runs": 23,
+  "baseline": {
+    "family": "uniform",
+    "setting": 4,
+    "reference_duration_s": 0.625,
+    "motion_rmse_rad": 0.03291750701145408,
+    "peak_motion_error_rad": 0.08805933847204028,
+    "hold_rmse_rad": 0.01698466773309259,
+    "motion_saturated_cycle_percent": 30.670926517571885
+  },
+  "fastest_uniform": {
+    "family": "uniform",
+    "setting": 2.25,
+    "reference_duration_s": 1.1111111111111112,
+    "motion_rmse_rad": 0.022646131404511223,
+    "peak_motion_error_rad": 0.06858225359783243,
+    "hold_rmse_rad": 0.017852573070504755,
+    "motion_saturated_cycle_percent": 0.539568345323741
+  },
+  "fastest_local": {
+    "family": "local",
+    "setting": 2,
+    "reference_duration_s": 1.0086747397371953,
+    "motion_rmse_rad": 0.023230001139961376,
+    "peak_motion_error_rad": 0.07223565609850269,
+    "hold_rmse_rad": 0.01790399678440529,
+    "motion_saturated_cycle_percent": 0.7920792079207921
+  }
+}

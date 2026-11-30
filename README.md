@@ -54,3 +54,21 @@ python run_robustness.py --model model/scene.xml --reference references/curobo_r
 扫描结果单独保存到 `results_robustness/`，包括逐次汇总 CSV、JSON 和热图。
 
 模型来自 [Google DeepMind MuJoCo Menagerie 的 Panda](https://github.com/google-deepmind/mujoco_menagerie/tree/79a68d43c43bf2a2b281495be4c0fe7759506db2/franka_emika_panda)（提交 `79a68d4`）。分发的模型文件和网格保留上游 Apache-2.0 许可，见 `model/LICENSE`。本项目的实验结果来自仿真。
+
+### 同一路径的轨迹重定时
+
+固定 cuRobo 参考路径、0.75 kg 未建模负载、计算力矩控制器增益和力矩限幅。用 4× 基线中观察到的饱和路段生成平滑局部降速曲线，并对比 23 个整体倍率与局部降速候选。以运动段饱和周期占比不超过 1% 为本组筛选条件。
+
+| 方案 | 参考时长 | 运动段 RMSE | 饱和周期 |
+|---|---:|---:|---:|
+| 4× 统一加速 | 0.625 s | 0.03292 rad | 30.67% |
+| 通过门槛的最快整体降速 | 1.111 s | 0.02265 rad | 0.54% |
+| 通过门槛的最快局部降速 | 1.009 s | 0.02323 rad | 0.79% |
+
+在本次候选集里，局部降速相对整体降速缩短了约 9.2% 的参考时长，误差略高。局部方案使用单调的时间映射，保持原几何路径，并用链式法则更新参考速度和加速度。限幅百分比在仿真回放中实测，1% 是离线筛选门槛。
+
+```bash
+python run_retiming.py --model model/scene.xml --reference references/curobo_replanned.csv
+```
+
+逐项结果和最优候选保存在 `results_retiming/`。
