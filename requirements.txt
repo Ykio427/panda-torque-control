@@ -1,0 +1,7 @@
+mujoco==4.0.1
+numpy
+scipy
+matplotlib
+Pillow>=10.1
+imageio
+imageio-ffmpeg

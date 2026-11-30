@@ -1,0 +1,30 @@
+{
+  "runs": 64,
+  "payload_kg": [
+    0.0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "speed_factor": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "comparison_tolerance_rad": 0.0001,
+  "references": {
+    "Quintic": {
+      "computed_torque_lower_rmse": 15,
+      "pd_gravity_lower_rmse": 1,
+      "within_0_1_mrad": 0,
+      "cells_with_saturation": 0
+    },
+    "cuRobo": {
+      "computed_torque_lower_rmse": 13,
+      "pd_gravity_lower_rmse": 3,
+      "within_0_1_mrad": 0,
+      "cells_with_saturation": 8
+    }
+  }
+}
